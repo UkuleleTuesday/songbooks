@@ -43,12 +43,12 @@
       <img src="assets/ut-logo.png" alt="Ukulele Tuesday" width="1178" height="233">
     </a>
   </div>
+  <header class="page-title">
+    <h1>{{ site_title }}</h1>
+    <h2>{{ site_description }}</h2>
+  </header>
+
   <div class="container">
-    <header>
-      <h1>{{ site_title }}</h1>
-      <h2>{{ site_description }}</h2>
-    </header>
-    
     <main>
       {% macro changelog_song(song) %}{% if song.url %}<a href="{{ song.url }}" target="_blank" rel="noopener noreferrer">{{ song.name }}</a>{% else %}{{ song.name }}{% endif %}{% endmacro %}
       {% macro changelog_entry(entry) %}
@@ -126,9 +126,11 @@
       </details>
       {% endif %}
     </main>
-    
-    <div class="support-cta">
-      <h1>Support Ukulele Tuesday</h1>
+  </div>
+
+  <div class="support-cta">
+    <div class="band-inner">
+      <h2>Support Ukulele Tuesday</h2>
       <p>Enjoy our free songbooks? Pitch in <strong>€3</strong> to help us keep them free and fresh each week!</p>
       <a href="https://buymeacoffee.com/ukuleletuesday" class="cta-button" target="_blank" rel="noopener noreferrer" onclick="mixpanel.track('Buy us a Coffee Button Click');">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="heart-icon"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
@@ -146,8 +148,10 @@
       </div>
       {% endif %}
     </div>
-    
-    <footer>
+  </div>
+
+  <footer>
+    <div class="band-inner">
       <img src="assets/ut-logo.png" alt="Ukulele Tuesday Logo" class="logo">
       <p class="description">Ukulele Tuesday is a free Ukulele club and meetup. We meet every Tuesday at the Stag's Head, Dublin, Ireland. Find more info on our socials and websites below.</p>
       <p class="disclaimer">
@@ -186,8 +190,8 @@
         })();
       </script>
       {% endif %}
-    </footer>
-  </div>
+    </div>
+  </footer>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       const songbookLinks = document.querySelectorAll('.songbook-link');

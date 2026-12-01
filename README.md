@@ -24,7 +24,7 @@ There is normally nothing to do in this repo: set `publish.visibility` / `publis
 
 ## Look and Feel
 
-The page keeps its own layout but takes its tone from [ukuleletuesday.ie](https://www.ukuleletuesday.ie/) ([UkuleleTuesday/website](https://github.com/UkuleleTuesday/website)): the website's teal header bar with the logo, its palette (teal `#006566`, maroon `#66023c`, orange `#efa537`), Poppins text with Quicksand and Pattaya headings, pill buttons and card shadows. The colours are CSS variables at the top of `assets/style.css`.
+The page keeps its own sections and content but follows the design language of [ukuleletuesday.ie](https://www.ukuleletuesday.ie/) ([UkuleleTuesday/website](https://github.com/UkuleleTuesday/website)): a teal header bar with the logo, flat full-width maroon bands for the title and the support appeal, a dark footer, the website's palette (teal `#006566`, maroon `#66023c`, orange `#efa537`), Poppins text with Quicksand and Pattaya headings, pill buttons and card shadows. The colours are CSS variables at the top of `assets/style.css`.
 
 ## A Note on Songbook Generation
 
