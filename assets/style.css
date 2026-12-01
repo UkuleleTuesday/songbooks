@@ -63,11 +63,11 @@
     .container {
       max-width: var(--container-width);
       margin: 0 auto;
-      padding: 64px 24px 72px;
+      padding: 64px 40px 72px;
     }
     @media (max-width: 767px) {
       .container {
-        padding: 40px 20px 48px;
+        padding: 40px 36px 48px;
       }
     }
     /* Full-width flat bands, as the website lays out its sections */
