@@ -22,6 +22,12 @@ There is normally nothing to do in this repo: set `publish.visibility` / `publis
 
 `editions.yml` here holds optional **overrides** only — for emergencies (e.g. pulling a book off the site without waiting for a generator publish) and for editions with no generator config, whose stale `latest.json` would otherwise default to unlisted. Overrides take precedence over the bucket's metadata; the file is normally near-empty.
 
+## Look and Feel
+
+The page is styled to read as part of [ukuleletuesday.ie](https://www.ukuleletuesday.ie/) ([UkuleleTuesday/website](https://github.com/UkuleleTuesday/website)): the same teal header and top-task menu, a maroon-tinted photo banner with a Pattaya heading, Poppins body text and Quicksand headings, pill buttons, the maroon band with its brush-stroke wave, and the dark footer. The header and footer links point back to the website.
+
+The colours and fonts are CSS variables at the top of `assets/style.css`. The social icons (`templates/_social-icons.html.j2`), the wave (`templates/_wave.html.j2`), the logo, favicon and banner photo are copies of the website's; when the website changes them, update the copies here too.
+
 ## A Note on Songbook Generation
 
 This project is responsible only for displaying the songbooks on a static website. It does not create or modify the songbook PDFs themselves.
