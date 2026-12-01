@@ -63,7 +63,12 @@
     .container {
       max-width: var(--container-width);
       margin: 0 auto;
-      padding: 2em 1em;
+      padding: 64px 24px 72px;
+    }
+    @media (max-width: 767px) {
+      .container {
+        padding: 40px 20px 48px;
+      }
     }
     /* Full-width flat bands, as the website lays out its sections */
     .band-inner {
@@ -72,10 +77,11 @@
     }
     .songbook-list {
       list-style: none;
+      margin: 0;
       padding: 0;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.5em;
+      gap: 32px;
     }
     .songbook-item > a {
       display: flex;
@@ -191,7 +197,7 @@
       margin-top: 0.25em;
     }
     .all-songbooks {
-      margin-top: 2.5em;
+      margin-top: 48px;
     }
     .all-songbooks {
       text-align: center;
@@ -222,7 +228,7 @@
       color: #fff;
     }
     .all-songbooks > .songbook-list {
-      margin-top: 1.5em;
+      margin-top: 40px;
     }
     .songbook-changelog .changelog-body {
       padding: 0 1em 0.8em;
@@ -342,7 +348,6 @@
       background-color: var(--maroon);
       color: #fff;
       padding: 56px 1em;
-      margin-top: 1em;
       text-align: center;
     }
     .support-cta h2 {
