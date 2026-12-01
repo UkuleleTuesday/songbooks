@@ -38,21 +38,17 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
+  <div class="site-header">
     <a class="site-logo" href="https://www.ukuleletuesday.ie/">
       <img src="assets/ut-logo.png" alt="Ukulele Tuesday" width="1178" height="233">
     </a>
-    <a class="site-header-link" href="https://www.ukuleletuesday.ie/">ukuleletuesday.ie</a>
-  </header>
-
-  <div class="page-banner">
-    <div class="page-banner-content">
-      <h1>{{ site_title }}</h1>
-      <p class="page-banner-subtitle">{{ site_description }}</p>
-    </div>
   </div>
-
   <div class="container">
+    <header>
+      <h1>{{ site_title }}</h1>
+      <h2>{{ site_description }}</h2>
+    </header>
+    
     <main>
       {% macro changelog_song(song) %}{% if song.url %}<a href="{{ song.url }}" target="_blank" rel="noopener noreferrer">{{ song.name }}</a>{% else %}{{ song.name }}{% endif %}{% endmacro %}
       {% macro changelog_entry(entry) %}
@@ -131,15 +127,11 @@
       {% endif %}
     </main>
     
-  </div>
-
-  <section class="support-band" aria-labelledby="support-heading">
-    {% include "_wave.html.j2" %}
-    <div class="support-band-inner">
-      <h2 id="support-heading">Support Ukulele Tuesday</h2>
+    <div class="support-cta">
+      <h1>Support Ukulele Tuesday</h1>
       <p>Enjoy our free songbooks? Pitch in <strong>€3</strong> to help us keep them free and fresh each week!</p>
-      <a href="https://buymeacoffee.com/ukuleletuesday" class="btn btn-light" target="_blank" rel="noopener noreferrer" onclick="mixpanel.track('Buy us a Coffee Button Click');">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="heart-icon" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+      <a href="https://buymeacoffee.com/ukuleletuesday" class="cta-button" target="_blank" rel="noopener noreferrer" onclick="mixpanel.track('Buy us a Coffee Button Click');">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="heart-icon"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
         Buy Us a Coffee
       </a>
       <p class="micro-proof">🎉 <strong>{% if supporter_stats %}{{ supporter_stats.currency }}{{ supporter_stats.total_amount }} raised from {{ supporter_stats.supporter_count }} supporters so far. Thank you!{% else %}€912 raised from 61 supporters so far. Thank you!{% endif %}</strong></p>
@@ -154,48 +146,48 @@
       </div>
       {% endif %}
     </div>
-  </section>
-
-  <footer class="site-footer">
-    <img src="assets/ut-logo.png" alt="Ukulele Tuesday" class="footer-logo" width="1178" height="233" loading="lazy">
-    <p>Ukulele Tuesday is a free ukulele club and meetup in Dublin, Ireland. Find out where and when we play on <a href="https://www.ukuleletuesday.ie/">our website</a> and our socials below.</p>
-    <p class="disclaimer">
-      We claim no copyright on any of the songs in these songbooks (except our own). Our songbooks are provided for free, and always will be. If someone has charged you for a digital or print edition of our books, please <a href="https://www.ukuleletuesday.ie/contact-us/" target="_blank" rel="noopener noreferrer">contact us</a>.
-    </p>
-    <p class="more-links">
-      Find more of our songbooks on our <a href="https://buymeacoffee.com/ukuleletuesday/extras" target="_blank" rel="noopener noreferrer">Buy Me A Coffee page</a>.
-    </p>
-    <div class="social-links">
-      <a href="https://www.instagram.com/ukuleletuesday/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-      </a>
-      <a href="https://www.youtube.com/@UkuleleTuesday" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
-      </a>
-      <a href="https://www.ukuleletuesday.ie/" target="_blank" rel="noopener noreferrer" title="Website" aria-label="Website">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-      </a>
-    </div>
-    {% if last_updated %}
-    <div class="last-updated" id="last-updated-container" data-timestamp="{{ last_updated }}">
-      Last updated: <span id="last-updated-text"></span>
-    </div>
-    <script>
-      (function() {
-        const container = document.getElementById('last-updated-container');
-        const timestamp = container.dataset.timestamp;
-        if (timestamp) {
-          const date = new Date(timestamp);
-          const options = {
-            year: 'numeric', month: 'long', day: 'numeric',
-            hour: 'numeric', minute: '2-digit'
-          };
-          document.getElementById('last-updated-text').textContent = new Intl.DateTimeFormat(navigator.language, options).format(date);
-        }
-      })();
-    </script>
-    {% endif %}
-  </footer>
+    
+    <footer>
+      <img src="assets/ut-logo.png" alt="Ukulele Tuesday Logo" class="logo">
+      <p class="description">Ukulele Tuesday is a free Ukulele club and meetup. We meet every Tuesday at the Stag's Head, Dublin, Ireland. Find more info on our socials and websites below.</p>
+      <p class="disclaimer">
+        We claim no copyright on any of the songs in these songbooks (except our own). Our songbooks are provided for free, and always will be. If someone has charged you for a digital or print edition of our books, please <a href="https://www.ukuleletuesday.ie/contact-us/" target="_blank" rel="noopener noreferrer">contact us</a>.
+      </p>
+      <div class="more-links">
+        Find more of our songbooks on our <a href="https://buymeacoffee.com/ukuleletuesday/extras" target="_blank" rel="noopener noreferrer">Buy Me A Coffee page</a>.
+      </div>
+      <div class="social-links">
+        <a href="https://www.instagram.com/ukuleletuesday/" target="_blank" rel="noopener noreferrer" title="Instagram">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        </a>
+        <a href="https://www.youtube.com/@UkuleleTuesday" target="_blank" rel="noopener noreferrer" title="YouTube">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+        </a>
+        <a href="https://ukuleletuesday.ie/" target="_blank" rel="noopener noreferrer" title="Website">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+        </a>
+      </div>
+      {% if last_updated %}
+      <div class="last-updated" id="last-updated-container" data-timestamp="{{ last_updated }}">
+        Last updated: <span id="last-updated-text"></span>
+      </div>
+      <script>
+        (function() {
+          const container = document.getElementById('last-updated-container');
+          const timestamp = container.dataset.timestamp;
+          if (timestamp) {
+            const date = new Date(timestamp);
+            const options = {
+              year: 'numeric', month: 'long', day: 'numeric',
+              hour: 'numeric', minute: '2-digit'
+            };
+            document.getElementById('last-updated-text').textContent = new Intl.DateTimeFormat(navigator.language, options).format(date);
+          }
+        })();
+      </script>
+      {% endif %}
+    </footer>
+  </div>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       const songbookLinks = document.querySelectorAll('.songbook-link');
