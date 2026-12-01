@@ -1,7 +1,8 @@
 /* Songbooks site styles.
    The look follows ukuleletuesday.ie (UkuleleTuesday/website, static/css/):
-   the same teal header, maroon-tinted photo banner with a Pattaya H1, Poppins
-   body text, Quicksand headings, pill buttons, maroon band and dark footer.
+   its colours, a maroon-tinted photo banner with a Pattaya H1, Poppins body
+   text, Quicksand headings, pill buttons and the maroon band. It shares the
+   website's tone, not its menu or footer: this is still the songbooks site.
    When the website's palette or type changes, change the tokens below. */
 :root {
   --teal: #006566;        /* header, primary buttons, links */
@@ -12,7 +13,6 @@
   --text: #6d7783;
   --hairline: #dfe3e6;
   --footer-bg: #1e2228;
-  --footer-sub-bg: #191a1b;
   --footer-text: #aeb7c1;
   --content-width: 980px;
   --radius: 10px;
@@ -42,154 +42,38 @@ a {
 }
 
 /* ---------- Header ---------- */
+/* A plain teal bar with the logo: the website's colours, not its menu. */
 .site-header {
-  position: relative;
-  z-index: 10;
-  background-color: var(--teal);
-  box-shadow: 0 0 8px rgba(0, 0, 0, 0.07);
-}
-.site-header-bar {
   display: flex;
   align-items: center;
-  gap: 24px;
-  max-width: 1250px;
-  height: 90px;
-  margin: 0 auto;
-  padding: 0 40px;
-  border-bottom: 1px solid rgba(235, 235, 235, 0.5);
+  justify-content: space-between;
+  gap: 16px;
+  height: 80px;
+  padding: 0 max(40px, calc((100% - 1250px) / 2 + 40px));
+  background-color: var(--teal);
 }
 .site-logo {
-  flex: 0 0 auto;
   line-height: 0;
 }
 .site-logo img {
   width: auto;
   height: 40px;
 }
-.site-nav {
-  flex: 1 1 auto;
-  text-align: center;
-}
-.site-nav ul,
-.mobile-nav ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.site-nav li {
-  display: inline-block;
-}
-.site-nav a {
-  display: inline-block;
-  padding: 0 10px;
+.site-header-link {
   color: #fff;
   font-family: var(--font-heading);
   font-size: 13px;
   font-weight: 600;
-  line-height: 90px;
   letter-spacing: 1px;
-  text-decoration: none;
   text-transform: uppercase;
+  text-decoration: none;
   transition: color 0.2s ease-in-out;
 }
-.site-nav a:hover,
-.site-nav a[aria-current="page"] {
+.site-header-link:hover {
   color: var(--teal-light);
 }
 .site-header :focus-visible {
   outline-color: #fff;
-}
-.site-header-social {
-  flex: 0 0 auto;
-}
-.site-header-social .social-icon {
-  color: #1dc4b3;
-}
-.site-header-social .social-icon:hover {
-  color: #fff;
-}
-
-.social-icons {
-  display: inline-flex;
-  align-items: center;
-  gap: 18px;
-}
-.social-icon {
-  display: inline-flex;
-  line-height: 0;
-  color: inherit;
-  transition: color 0.2s ease-in-out;
-}
-.social-icon svg {
-  width: 16px;
-  height: 16px;
-  fill: currentColor;
-}
-
-/* Phone menu: hidden until the button opens it (needs JS; without it the
-   button stays hidden and the menu shows as a plain list). */
-.menu-toggle {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 60px;
-  height: 60px;
-  margin-left: auto;
-  margin-right: -15px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-.menu-toggle[hidden] {
-  display: none !important;
-}
-.menu-toggle-lines,
-.menu-toggle-lines::before,
-.menu-toggle-lines::after {
-  display: block;
-  width: 20px;
-  height: 2px;
-  background: #fff;
-  transition: transform 0.3s, background 0.3s;
-}
-.menu-toggle-lines {
-  position: relative;
-}
-.menu-toggle-lines::before,
-.menu-toggle-lines::after {
-  content: '';
-  position: absolute;
-  left: 0;
-}
-.menu-toggle-lines::before { top: -6px; }
-.menu-toggle-lines::after { top: 6px; }
-.menu-toggle[aria-expanded="true"] .menu-toggle-lines { background: transparent; }
-.menu-toggle[aria-expanded="true"] .menu-toggle-lines::before { top: 0; transform: rotate(45deg); }
-.menu-toggle[aria-expanded="true"] .menu-toggle-lines::after { top: 0; transform: rotate(-45deg); }
-.mobile-nav {
-  display: none;
-  background: var(--teal);
-}
-.mobile-nav li a {
-  display: block;
-  padding: 16px 15px;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
-  color: #fff;
-  font-family: var(--font-heading);
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 28px;
-  text-decoration: none;
-}
-.mobile-nav li a:hover,
-.mobile-nav li a[aria-current="page"] {
-  text-decoration: underline;
-}
-.mobile-nav-social {
-  padding: 16px 15px;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
-  color: #fff;
 }
 
 /* ---------- Banner ---------- */
@@ -578,125 +462,73 @@ a {
 
 /* ---------- Footer ---------- */
 .site-footer {
+  padding: 56px 20px 40px;
   background-color: var(--footer-bg);
   color: var(--footer-text);
+  font-size: 14px;
+  line-height: 22px;
+  text-align: center;
 }
-.site-footer-main {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1.4fr;
-  gap: 40px;
-  max-width: 1250px;
-  margin: 0 auto;
-  padding: 60px 40px;
+.site-footer > * {
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
 }
-.footer-title {
-  margin: 0 0 24px;
-  color: #fff;
-  font-family: var(--font-body);
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  line-height: normal;
-  text-transform: uppercase;
+.footer-logo {
+  display: block;
+  width: auto;
+  height: 40px;
+  margin-bottom: 24px;
 }
-.footer-links {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.site-footer p {
+  margin-top: 0;
+  margin-bottom: 16px;
 }
 .site-footer a {
-  color: var(--footer-text);
+  color: #fff;
   text-decoration: underline;
 }
 .site-footer a:hover {
-  color: #fff;
+  color: var(--teal-light);
 }
 .site-footer :focus-visible {
   outline-color: #fff;
 }
-.footer-links a {
-  display: inline-block;
-  padding: 6px 0;
-}
-.footer-about p {
-  margin: 0 0 16px;
-  font-size: 14px;
-  line-height: 22px;
-}
-.site-footer-sub {
-  background-color: var(--footer-sub-bg);
-}
-.site-footer-sub {
+.social-links {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 32px;
-  padding: 30px max(40px, calc((100% - 1250px) / 2 + 40px));
-  font-size: 13px;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 24px;
 }
-.footer-sub-text {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 24px;
+.social-links a {
+  color: var(--footer-text);
+  line-height: 0;
 }
-.site-footer-sub .social-icon {
-  color: var(--text);
+.social-links svg {
+  width: 26px;
+  height: 26px;
 }
-.site-footer-sub .social-icon:hover {
-  color: #fff;
+.last-updated {
+  margin-top: 24px;
+  font-size: 12px;
+  opacity: 0.8;
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1180px) {
-  .site-header-social {
-    display: none;
-  }
-}
 @media (max-width: 1080px) {
   .page-banner h1 {
     font-size: 48px;
     line-height: 56px;
   }
 }
-@media (max-width: 978px) {
-  .site-header-bar {
-    height: 72px;
-    padding: 0 15px;
+@media (max-width: 767px) {
+  .site-header {
+    height: 64px;
+    padding: 0 16px;
   }
   .site-logo img {
-    height: 36px;
+    height: 32px;
   }
-  .js .site-nav {
-    display: none;
-  }
-  .js .menu-toggle {
-    display: flex;
-  }
-  .js .mobile-nav.open {
-    display: block;
-  }
-  /* Without JS, the desktop menu wraps under the logo instead */
-  html:not(.js) .site-header-bar {
-    flex-wrap: wrap;
-    height: auto;
-    padding: 12px 15px;
-  }
-  html:not(.js) .site-nav a {
-    line-height: 36px;
-  }
-  .site-footer-main {
-    grid-template-columns: 1fr 1fr;
-    padding: 48px 15px;
-  }
-  .footer-about {
-    grid-column: 1 / -1;
-  }
-  .site-footer-sub {
-    padding: 24px 15px;
-  }
-}
-@media (max-width: 767px) {
   .page-banner-content {
     padding: 32px 16px 80px;
   }
@@ -750,19 +582,5 @@ a {
   .support-band h2 {
     font-size: 26px;
     line-height: 32px;
-  }
-  .site-footer-main {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-  .footer-col {
-    padding-bottom: 24px;
-  }
-  .site-footer-sub {
-    flex-direction: column;
-    text-align: center;
-  }
-  .footer-sub-text {
-    justify-content: center;
   }
 }

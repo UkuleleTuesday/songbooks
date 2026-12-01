@@ -24,9 +24,9 @@ There is normally nothing to do in this repo: set `publish.visibility` / `publis
 
 ## Look and Feel
 
-The page is styled to read as part of [ukuleletuesday.ie](https://www.ukuleletuesday.ie/) ([UkuleleTuesday/website](https://github.com/UkuleleTuesday/website)): the same teal header and top-task menu, a maroon-tinted photo banner with a Pattaya heading, Poppins body text and Quicksand headings, pill buttons, the maroon band with its brush-stroke wave, and the dark footer. The header and footer links point back to the website.
+The page shares the tone of [ukuleletuesday.ie](https://www.ukuleletuesday.ie/) ([UkuleleTuesday/website](https://github.com/UkuleleTuesday/website)) without copying its structure: the same teal, maroon and orange, Poppins body text with Quicksand headings and a Pattaya title, a maroon-tinted photo banner, pill buttons, and the maroon band with its brush-stroke wave. It keeps its own simple header and footer, which link to the website.
 
-The colours and fonts are CSS variables at the top of `assets/style.css`. The social icons (`templates/_social-icons.html.j2`), the wave (`templates/_wave.html.j2`), the logo, favicon and banner photo are copies of the website's; when the website changes them, update the copies here too.
+The colours and fonts are CSS variables at the top of `assets/style.css`. The wave (`templates/_wave.html.j2`), logo, favicon and banner photo are copies of the website's.
 
 ## A Note on Songbook Generation
 

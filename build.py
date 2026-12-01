@@ -762,7 +762,6 @@ def render_index(file_list, more_files=None, last_updated=None, base_url=None, s
         supporter_stats=supporter_stats,
         monthly_supporters=monthly_supporters or [],
         show_changelog=show_changelog,
-        current_year=datetime.now(SITE_TZ).year,
         site_title="Ukulele Tuesday Songbooks",
         site_description="Download the Ukulele Tuesday songbooks and play along with us every week."
     )
