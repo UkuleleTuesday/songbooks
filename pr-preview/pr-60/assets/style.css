@@ -18,19 +18,47 @@
     }
     /* The website's teal header bar with the logo */
     .site-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
       background-color: var(--primary-color);
       padding: 20px max(40px, calc((100% - 1250px) / 2 + 40px));
     }
-    @media (max-width: 767px) {
-      .site-header {
-        padding: 16px 15px;
-      }
+    .site-logo {
+      line-height: 0;
     }
     .site-logo img {
-      display: inline-block;
       width: auto;
       height: 40px;
-      vertical-align: middle;
+    }
+    /* "Songbooks" in the logo's script, set beside it */
+    .site-title {
+      margin: 0;
+      color: #fff;
+      font-family: 'Pattaya', sans-serif;
+      font-weight: normal;
+      font-size: 34px;
+      line-height: 1;
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    @media (max-width: 767px) {
+      .site-header {
+        gap: 10px;
+        padding: 16px 15px;
+      }
+      .site-logo img {
+        height: 32px;
+      }
+      .site-title {
+        font-size: 27px;
+      }
     }
     .container {
       max-width: var(--container-width);
@@ -38,32 +66,9 @@
       padding: 2em 1em;
     }
     /* Full-width flat bands, as the website lays out its sections */
-    .page-title {
-      text-align: center;
-      padding: 48px 1em 40px;
-      background-color: var(--maroon);
-      color: #fff;
-    }
     .band-inner {
       max-width: var(--container-width);
       margin: 0 auto;
-    }
-    h1 {
-      font-family: 'Pattaya', sans-serif;
-      font-weight: normal;
-      font-size: 3em;
-    }
-    .page-title h1 {
-      margin: 0;
-      color: #fff;
-      line-height: 1.2;
-    }
-    .page-title h2 {
-      margin: 0.75em auto 0;
-      max-width: 640px;
-      font-size: 1.1em;
-      font-weight: normal;
-      color: rgba(255, 255, 255, 0.85);
     }
     .songbook-list {
       list-style: none;
@@ -447,12 +452,6 @@
       background-color: rgba(255, 255, 255, 0.25);
     }
     @media (max-width: 480px) {
-      .page-title {
-        padding: 32px 1em 28px;
-      }
-      .page-title h1 {
-        font-size: 2.4em;
-      }
       .support-cta {
         padding: 40px 1em;
       }
