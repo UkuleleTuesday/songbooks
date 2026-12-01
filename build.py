@@ -1,4 +1,5 @@
 import os
+import hashlib
 import sys
 import io
 import re
@@ -746,6 +747,18 @@ def get_book_details(edition_name, latest_info):
     metadata = process_pdf_url(edition_name, pdf_url, os.path.join(PREVIEW_DIR, preview_filename))
     return {'url': pdf_url, **metadata, 'preview_image': f'previews/{preview_filename}', 'cover_source': 'rendered'}
 
+def asset_version(path):
+    """Short content hash of a static asset, for cache-busting its URL.
+
+    GitHub Pages lets browsers reuse assets for 10 minutes, so without this
+    a visitor can get a fresh page with a stale stylesheet after a deploy.
+    """
+    try:
+        with open(path, 'rb') as f:
+            return hashlib.sha256(f.read()).hexdigest()[:10]
+    except OSError:
+        return ''
+
 def render_index(file_list, more_files=None, last_updated=None, base_url=None, supporter_stats=None, monthly_supporters=None, show_changelog=SHOW_CHANGELOG):
     """Renders the HTML index page.
 
@@ -755,6 +768,7 @@ def render_index(file_list, more_files=None, last_updated=None, base_url=None, s
     env = Environment(loader=FileSystemLoader(TEMPLATE_DIR), autoescape=True)
     tmpl = env.get_template(TEMPLATE_FILE)
     return tmpl.render(
+        css_version=asset_version('assets/style.css'),
         files=file_list,
         more_files=more_files or [],
         last_updated=last_updated,

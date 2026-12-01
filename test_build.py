@@ -1238,3 +1238,12 @@ def test_fetch_with_cache_falls_back_to_default(tmp_path, monkeypatch):
 
 if __name__ == '__main__':
     pytest.main([__file__, '-v'])
+
+
+def test_stylesheet_url_carries_content_hash():
+    """The stylesheet URL changes with its content, so a deploy never pairs
+    fresh HTML with a browser-cached old stylesheet."""
+    html = render_index([])
+    version = build.asset_version('assets/style.css')
+    assert len(version) == 10
+    assert f'href="assets/style.css?v={version}"' in html
