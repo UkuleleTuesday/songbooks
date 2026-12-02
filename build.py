@@ -796,6 +796,56 @@ def write_redirects(editions, output_dir=OUTPUT_DIR):
         count += 1
     return count
 
+FEED_FILE = 'songbooks.json'
+FEED_VERSION = 1
+
+def _feed_edition(songbook, base_url):
+    """Shapes one songbook for the feed: absolute URLs only, so a consumer on
+    another host (the main website) can use every field as is."""
+    cover = songbook.get('preview_image') or ''
+    if cover and not cover.startswith(('http://', 'https://')):
+        cover = f"{base_url}/{cover}"
+    return {
+        'edition': songbook['edition_name'],
+        'title': (songbook.get('title') or songbook['edition_name']).replace('Ukulele Tuesday - ', ''),
+        'subject': (songbook.get('subject') or '').strip(),
+        'pdf_url': songbook['url'],
+        'pdf_filename': songbook.get('filename') or '',
+        'cover_url': cover,
+        'updated_at': songbook.get('updated_at'),
+        'recently_updated': bool(songbook.get('recently_updated')),
+        'pinned': bool(songbook.get('pinned')),
+    }
+
+def build_feed(featured, more, all_songbooks, last_updated=None, supporter_stats=None,
+               monthly_supporters=None, base_url=BASE_URL, now=None):
+    """Builds songbooks.json: the listing this site renders, as data.
+
+    The main website renders its /songbook/ page from this feed, so the rules
+    for what is listed and in what order (visibility, pinned, featured_until,
+    the 30-day window) stay here, in one place. `featured` and `more` are the
+    two sections in display order; `redirects` maps every edition, unlisted
+    ones included, to its current PDF so stable /<edition>/ links can be
+    served from any host.
+    """
+    return {
+        'version': FEED_VERSION,
+        'generated_at': (now or datetime.now(timezone.utc)).isoformat(),
+        'last_updated': last_updated,
+        'featured': [_feed_edition(s, base_url) for s in featured],
+        'more': [_feed_edition(s, base_url) for s in more],
+        'redirects': {s['edition_name']: s['url'] for s in sorted(all_songbooks, key=lambda s: s['edition_name'])},
+        'supporter_stats': supporter_stats,
+        'monthly_supporters': list(monthly_supporters or []),
+    }
+
+def write_feed(feed, output_dir=OUTPUT_DIR):
+    """Writes the feed next to index.html."""
+    os.makedirs(output_dir, exist_ok=True)
+    with open(os.path.join(output_dir, FEED_FILE), 'w', encoding='utf-8') as f:
+        json.dump(feed, f, indent=2, ensure_ascii=False)
+        f.write('\n')
+
 def write_output(html):
     """Writes the rendered HTML to the output directory."""
     os.makedirs(PREVIEW_DIR, exist_ok=True)
@@ -886,6 +936,11 @@ if __name__ == '__main__':
     html = render_index(featured, more_files=more, last_updated=last_updated_iso, base_url=BASE_URL, supporter_stats=supporter_stats, monthly_supporters=monthly_supporters)
     write_output(html)
     print(f"Generated {len(featured)} featured + {len(more)} more songbooks → {OUTPUT_DIR}/index.html")
+
+    feed = build_feed(featured, more, all_songbooks, last_updated=last_updated_iso,
+                      supporter_stats=supporter_stats, monthly_supporters=monthly_supporters, now=now)
+    write_feed(feed)
+    print(f"Wrote {OUTPUT_DIR}/{FEED_FILE}")
 
     # Generate redirects for each edition (both public and unlisted)
     print("Generating redirects for each edition...")

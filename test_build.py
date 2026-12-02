@@ -33,6 +33,8 @@ from build import (
     format_changelog_date,
     song_sheet_url,
     get_book_details,
+    build_feed,
+    write_feed,
 )
 import build
 
@@ -1238,3 +1240,47 @@ def test_fetch_with_cache_falls_back_to_default(tmp_path, monkeypatch):
 
 if __name__ == '__main__':
     pytest.main([__file__, '-v'])
+
+
+def test_build_feed():
+    """The feed carries both sections in order, absolute URLs, and every
+    edition (unlisted included) in redirects."""
+    featured = [{
+        'edition_name': 'current', 'title': 'Ukulele Tuesday - Current Songbook',
+        'subject': 'The current edition.\n', 'url': 'https://example.com/current.pdf',
+        'filename': 'current.pdf', 'preview_image': 'https://example.com/current.cover.png',
+        'updated_at': '2026-11-29T21:58:06+00:00', 'recently_updated': True, 'pinned': True,
+        'visibility': 'public',
+    }]
+    more = [{
+        'edition_name': 'old', 'title': 'Old Book', 'url': 'https://example.com/old.pdf',
+        'preview_image': 'previews/old.png', 'updated_at': None, 'visibility': 'public',
+    }]
+    unlisted = {'edition_name': 'secret', 'title': 'Secret', 'url': 'https://example.com/secret.pdf',
+                'visibility': 'unlisted'}
+    feed = build_feed(featured, more, featured + more + [unlisted],
+                      last_updated='2026-11-29T21:58:06+00:00',
+                      supporter_stats={'total_amount': 1, 'supporter_count': 1, 'currency': '€'},
+                      monthly_supporters=['Ann'], base_url='https://songbooks.example',
+                      now=datetime(2026, 12, 1, tzinfo=timezone.utc))
+    assert feed['version'] == 1
+    assert feed['generated_at'] == '2026-12-01T00:00:00+00:00'
+    assert [e['edition'] for e in feed['featured']] == ['current']
+    assert [e['edition'] for e in feed['more']] == ['old']
+    current = feed['featured'][0]
+    assert current['title'] == 'Current Songbook'
+    assert current['subject'] == 'The current edition.'
+    assert current['pinned'] and current['recently_updated']
+    # A cover rendered locally is made absolute against the site's URL
+    assert feed['more'][0]['cover_url'] == 'https://songbooks.example/previews/old.png'
+    assert feed['redirects'] == {
+        'current': 'https://example.com/current.pdf',
+        'old': 'https://example.com/old.pdf',
+        'secret': 'https://example.com/secret.pdf',
+    }
+    assert feed['monthly_supporters'] == ['Ann']
+
+
+def test_write_feed(tmp_path):
+    write_feed({'version': 1, 'featured': [], 'more': []}, output_dir=str(tmp_path))
+    assert json.loads((tmp_path / 'songbooks.json').read_text()) == {'version': 1, 'featured': [], 'more': []}
